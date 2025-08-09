@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RegleRGIE {
+  id        Int      @id @default(autoincrement())
+  domaine   String
+  exigence  String
+  valeur    String
+  reference String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
